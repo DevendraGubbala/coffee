@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+ /* ================= GLOBAL ================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #2a1f1f, #0f0b07 70%);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Fade-in animation */
+section, .nav {
+    animation: fadeIn 1.3s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* ================= NAVBAR ================= */
+.nav{
+    width: 100%;
+    padding: 22px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: fixed;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 5px 25px rgba(255,206,132,0.15);
+}
+
+.logo{
+    font-size: 30px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ffce84, #ffe9c7);
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+    animation: glowLogo 2.5s infinite alternate;
+}
+
+@keyframes glowLogo {
+    0% { text-shadow: 0 0 10px rgba(255,205,140,0.4); }
+    100% { text-shadow: 0 0 25px rgba(255,205,140,0.8); }
+}
+
+/* Navbar menu */
+.nav ul{
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav ul li{
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav ul li:hover{
+    color: #ffce84;
+    transform: translateY(-3px);
+}
+
+/* underline hover effect */
+.nav ul li::after{
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: #ffce84;
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+
+.nav ul li:hover::after{
+    width: 100%;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-box{
+    width: 250px;
+}
+
+.search-box input{
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 30px;
+    border: 2px solid #ffce84;
+    background: rgba(255,255,255,0.07);
+    color: #ffce84;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.search-box input:hover,
+.search-box input:focus{
+    box-shadow: 0 0 12px rgba(255,206,132,0.6);
+}
+
+.search-box input::placeholder{
+    color: #f3d7ac;
+    opacity: 0.8;
+}
+
+/* ================= BACK BUTTON ================= */
+.back-btn{
+    position: fixed;
+    left: 20px;
+    bottom: 25px;
+    padding: 12px 22px;
+    background: #ffce84;
+    color: #3b2e2e;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 5px 20px rgba(255,200,140,0.4);
+    transition: 0.3s ease;
+}
+
+.back-btn:hover{
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(255,200,140,0.6);
+}
+
+/* ================= HOME ================= */
+.main{
+    margin-top: 140px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 70px 90px;
+    gap: 60px;
+    align-items: center;
+}
+
+.main img{
+    width: 100%;
+    animation: floatCoffee 5s infinite ease-in-out;
+    filter: drop-shadow(0px 20px 40px rgba(255, 160, 90, 0.3));
+}
+
+@keyframes floatCoffee {
+    0% { transform: translateY(0px);}
+    50% { transform: translateY(-12px);}
+    100% { transform: translateY(0px);}
+}
+
+.main1 h2:first-child{
+    font-size: 50px;
+    color: #ffce84;
+}
+
+.main1 h2{
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.main1 p{
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e6d8d0;
+}
+
+/* Buttons */
+.main2 button{
+    padding: 12px 35px;
+    border: none;
+    font-size: 16px;
+    border-radius: 40px;
+    margin-right: 15px;
+    background: #ffce84;
+    color: #3b2e2e;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main2 button:hover{
+    transform: scale(1.1);
+}
+
+/* Outline button */
+.main2 button:last-child{
+    background: transparent;
+    border: 2px solid #ffce84;
+    color: #ffce84;
+}
+
+.main2 button:last-child:hover{
+    background: #ffce84;
+    color: #3b2e2e;
+}
+
+/* ================= ABOUT ================= */
+.page2{
+    margin-top: 100px;
+    padding: 60px 90px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.page2 img{
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    border: 4px solid #ffce84;
+    box-shadow: 0 15px 40px rgba(255,200,150,0.4);
+}
+
+.me h2{
+    font-size: 42px;
+    color: #ffce84;
+}
+
+.me p{
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e8ddd7;
+}
+
+.icons{
+    margin-top: 25px;
+    display: flex;
+    gap: 30px;
+}
+
+.icons img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding: 6px;
+    border: 2px solid #ffce84;
+    background: rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.icons img:hover{
+    transform: scale(1.2);
+    background: #ffce84;
+    border-color: white;
+}
+
+/* ================= MENU SECTION ================= */
+.items{
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.items h2{
+    font-size: 38px;
+    margin-bottom: 32px;
+    color: #ffce84;
+}
+
+.items > div{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.items > div > div{
+    background: rgba(255,255,255,0.04);
+    padding: 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    transition: 0.3s ease;
+}
+
+.items img{
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.items h3{
+    font-size: 20px;
+    margin-top: 12px;
+    color: #ffce84;
+}
+
+.items p{
+    font-size: 14px;
+    margin-top: 8px;
+    color: #e8ddd8;
+}
+
+.items > div > div:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+}
+
+/* ================= CONTACT SECTION ================= */
+.contact {
+    padding: 50px 20px;
+    background-color: #111;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    color: gold;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 900px;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+.left-con, .right-con {
+    background: #222;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    border: 1px solid gold;
+    min-width: 260px;
+}
+
+.right-con input,
+.right-con textarea {
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    border: 1px solid gold;
+    color: white;
+    border-radius: 5px;
+}
+
+.right-con button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: gold;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.right-con button:hover {
+    background: #e6b800;
+}
+
+
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee House</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="nav">
+        <div class="logo"> ☕ CoffeeHouse </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search coffee...">
+        </div>
+        
+        <button class="back-btn" onclick="history.back()">⟵ Back</button>
+        
+        <ul>
+           <li>Home</li>
+           <li>About</li>
+           <li>Menu</li>
+           <li>Contact us</li>
+        </ul>
+    </div>
+
+
+    <!-- HOME SECTION -->
+    <section class="main">
+      
+      <div><img src="coff.png" alt=""></div>
+
+      <div class="main1">
+        <h2>Best coffee</h2>
+        <h2>Make your day great with our special coffee</h2>
+        <p>welcome to our coffee iran where every bean tells a story and every cups speaks joy</p>
+      </div>
+
+      <div class="main2">
+        <button>Order Now</button>
+        <button>Contact Us</button>
+      </div>
+
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section class="page2">
+        
+        <div class="me">
+            <h2>About Us</h2>
+            <div><p>
+              Welcome to Coffee House! We serve freshly brewed coffee <br>
+              with love and passion. Enjoy our relaxing environment and <br>
+              explore a wide variety of exotic coffee flavours.
+              </p>
+          </div>
+
+            <div class="icons">
+                 <a href="https://www.facebook.com" target="_blank">
+                  <img src="fac.png">
+        </a>
+
+        <a href="https://www.instagram.com" target="_blank">
+             <img src="inst.jpg">
+        </a>
+
+            </div>
+        </div>
+
+        <div>
+            <img src="avatr.png" alt="About Image">
+        </div>
+
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="items">
+      <h2>Our Menu</h2>
+
+      <!-- ROW 1 -->
+      <div>
+        <div>
+          <img src="coff.png">
+          <h3>Cappuccino</h3>
+          <p>Creamy and smooth coffee.</p>
+        </div>
+
+        <div>
+          <img src="coff-1.jpg">
+          <h3>Espresso</h3>
+          <p>Strong and bold flavour.</p>
+        </div>
+
+        <div>
+          <img src="img-2.jpg">
+          <h3>Latte</h3>
+          <p>Perfect blend of milk and coffee.</p>
+        </div>
+
+        <div>
+          <img src="img-3.jpg">
+          <h3>Mocha</h3>
+          <p>Chocolate flavoured delight.</p>
+        </div>
+      </div>
+
+      <!-- ROW 2 -->
+      <div class="item2">
+        <div>
+          <img src="img-4.jpg">
+          <h3>Black Coffee</h3>
+          <p>Pure and strong taste.</p>
+        </div>
+
+        <div>
+          <img src="img-5.jpg">
+          <h3>Cold Coffee</h3>
+          <p>Refreshing chilled drink.</p>
+        </div>
+
+        <div>
+          <img src="desserts.png">
+          <h3>Caramel Latte</h3>
+          <p>Sweet caramel touch.</p>
+        </div>
+
+        <div>
+          <img src="cold-beverages.png">
+          <h3>Irish Coffee</h3>
+          <p>Special flavour with spices.</p>
+        </div>
+      </div>
+
+    </section>
+
+
+      <section class="contact">
+    <h2>CONTACT US</h2>
+
+    <div class="contact-container">
+
+        <div class="left-con">
+            <p>123 Composite Avenue</p>
+            <p>gubbaladeva3@gmail.com</p>
+            <p>+91 9110313465</p>
+            <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+            <p>Sunday: Closed</p>
+            <p>www.codingnepalweb.com</p>
+        </div>
+
+        <div class="right-con">
+            <input type="text" placeholder="Your Name"><br>
+            <input type="email" placeholder="Your Email"><br>
+            <textarea placeholder="Your Message"></textarea><br>
+            <button>Submit</button>
+        </div>
+
+    </div>
+</section>
+
+
+<script src="index.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
